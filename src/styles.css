@@ -1,0 +1,231 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-live: var(--live);
+  --font-display: var(--theme-font-display);
+  --font-sans: var(--theme-font-body);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.125rem;
+  --background: oklch(0.14 0.01 60);
+  --foreground: oklch(0.95 0.015 80);
+  --card: oklch(0.18 0.012 60);
+  --card-foreground: oklch(0.95 0.015 80);
+  --popover: oklch(0.18 0.012 60);
+  --popover-foreground: oklch(0.95 0.015 80);
+  --primary: oklch(0.72 0.17 55);
+  --primary-foreground: oklch(0.14 0.01 60);
+  --secondary: oklch(0.23 0.015 60);
+  --secondary-foreground: oklch(0.95 0.015 80);
+  --muted: oklch(0.21 0.012 60);
+  --muted-foreground: oklch(0.68 0.02 70);
+  --accent: oklch(0.85 0.15 90);
+  --accent-foreground: oklch(0.14 0.01 60);
+  --destructive: oklch(0.62 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --live: oklch(0.63 0.24 25);
+  --border: oklch(0.3 0.02 60);
+  --input: oklch(0.3 0.02 60);
+  --ring: oklch(0.72 0.17 55);
+  --chart-1: oklch(0.72 0.17 55);
+  --chart-2: oklch(0.85 0.15 90);
+  --chart-3: oklch(0.6 0.1 40);
+  --chart-4: oklch(0.5 0.05 60);
+  --chart-5: oklch(0.4 0.03 60);
+  --sidebar: oklch(0.18 0.012 60);
+  --sidebar-foreground: oklch(0.95 0.015 80);
+  --sidebar-primary: oklch(0.72 0.17 55);
+  --sidebar-primary-foreground: oklch(0.14 0.01 60);
+  --sidebar-accent: oklch(0.23 0.015 60);
+  --sidebar-accent-foreground: oklch(0.95 0.015 80);
+  --sidebar-border: oklch(0.3 0.02 60);
+  --sidebar-ring: oklch(0.72 0.17 55);
+  --gradient-hero: linear-gradient(180deg, oklch(0.14 0.01 60 / 0.3), oklch(0.14 0.01 60) 95%);
+  --shadow-glow: 0 0 40px -8px oklch(0.72 0.17 55 / 0.6);
+  /* Theme variables. src/lib/theme/engine.ts overrides all of these from the
+     `theme` text in site.config.ts; these are just fallbacks. */
+  --text-glow: none;
+  --hud-cut: 14px;
+  --grid-line: oklch(0.29 0.012 70 / 0.35);
+  --theme-font-display: "Teko", sans-serif;
+  --theme-font-body: "Chakra Petch", sans-serif;
+}
+
+/* OBS browser sources: overlays draw on a transparent page. */
+html.overlay,
+html.overlay body {
+  background: transparent;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  /* Anchor jumps must not tuck a section heading under the fixed top bar. */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* Cards and buttons: cut corners and/or rounding, both set by the theme. */
+@utility clip-hud {
+  border-radius: var(--radius);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--hud-cut)) 0,
+    100% var(--hud-cut),
+    100% 100%,
+    var(--hud-cut) 100%,
+    0 calc(100% - var(--hud-cut))
+  );
+}
+@utility text-glow {
+  text-shadow: var(--text-glow);
+}
+/* CRT-style scanlines for themes that use them (retro, cyberpunk, horror...). */
+@utility scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    oklch(0 0 0 / 0.18) 2px,
+    oklch(0 0 0 / 0.18) 3px
+  );
+}
+@utility bg-hero {
+  background-image: var(--gradient-hero);
+}
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+/* Overlay animations. Kept slow and subtle so they don't distract on stream. */
+@keyframes overlay-drift {
+  from {
+    transform: translate3d(-3%, -2%, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(3%, 2%, 0) rotate(8deg);
+  }
+}
+@keyframes overlay-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+.overlay-drift {
+  background:
+    radial-gradient(
+      circle at 30% 40%,
+      color-mix(in oklch, var(--primary) 18%, transparent),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 70% 65%,
+      color-mix(in oklch, var(--accent) 14%, transparent),
+      transparent 40%
+    );
+  animation: overlay-drift 18s ease-in-out infinite alternate;
+}
+.overlay-pulse {
+  animation: overlay-pulse 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay-drift,
+  .overlay-pulse {
+    animation: none;
+  }
+}
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.chat-in {
+  animation: chat-in 0.25s ease-out;
+}
