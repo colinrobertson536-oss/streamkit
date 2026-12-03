@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>streamkit alerts</title>
+<link rel="stylesheet" href="/shared/theme.css">
+<style>
+  #stage { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: center; }
+  .alert { background: var(--bg); border: 3px solid var(--accent); border-radius: 14px; padding: 16px 32px; text-align: center; transform: translateY(-140%); opacity: 0; transition: transform .45s cubic-bezier(.2,1.2,.4,1), opacity .3s; }
+  .alert.in { transform: translateY(0); opacity: 1; }
+  .kind { color: var(--accent); font-size: 18px; letter-spacing: .15em; text-transform: uppercase; font-weight: 700; }
+  .who { font-size: 40px; font-weight: 800; }
+  .detail { font-size: 20px; opacity: .85; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script type="module">
+import { loadTheme } from '/shared/theme.js';
+
+const config = await loadTheme();
+const duration = config.alerts?.durationMs ?? 6000;
+const stage = document.getElementById('stage');
+const LABEL = { follow: 'New follower', sub: 'New subscriber', raid: 'Incoming raid' };
+const queue = [];
+let busy = false;
+
+function show(evt) {
+  const box = document.createElement('div');
+  box.className = 'alert';
+  const parts = [['kind', LABEL[evt.type] ?? 'Alert'], ['who', evt.name], ['detail', evt.detail]];
+  for (const [cls, text] of parts) {
+    if (!text) continue;
+    const el = document.createElement('div');
+    el.className = cls;
+    el.textContent = text; // untrusted: never innerHTML
+    box.append(el);
+  }
+  stage.replaceChildren(box);
+  requestAnimationFrame(() => box.classList.add('in'));
+  return new Promise((done) =>
+    setTimeout(() => { box.classList.remove('in'); setTimeout(done, 500); }, duration));
+}
+
+async function pump() {
+  if (busy) return;
+  busy = true;
+  while (queue.length) await show(queue.shift());
+  busy = false;
+}
+
+new EventSource('/events').onmessage = (e) => {
+  try { queue.push(JSON.parse(e.data)); pump(); } catch { /* ignore bad events */ }
+};
+
+if (new URLSearchParams(location.search).has('demo')) {
+  queue.push({ type: 'follow', name: 'DemoViewer' }, { type: 'raid', name: 'BigStreamer', detail: '42 viewers' });
+  pump();
+}
+</script>
+</body>
+</html>

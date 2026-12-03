@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.*
+!.env.example
+config/stream.config.json
+out/
+.DS_Store

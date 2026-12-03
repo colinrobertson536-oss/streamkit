@@ -1,0 +1,17 @@
+{
+  "name": "streamkit",
+  "version": "0.1.0",
+  "description": "Detect your PC, pick sane OBS stream settings, and serve themeable chat and alert overlays.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "bin": { "streamkit": "src/cli.js" },
+  "scripts": {
+    "detect": "node src/cli.js detect",
+    "plan": "node src/cli.js plan",
+    "obs": "node src/cli.js obs",
+    "serve": "node src/cli.js serve",
+    "test-alert": "node src/cli.js test-alert",
+    "test": "node --test"
+  }
+}
