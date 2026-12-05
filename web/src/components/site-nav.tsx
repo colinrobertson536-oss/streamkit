@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { ChannelAvatar } from "@/components/channel-avatar";
 import { fullName, siteConfig } from "@/config/site.config";
 
 export const SECTION_TABS = [
@@ -20,9 +21,7 @@ export function SiteNav({ active }: { active: string }) {
     <nav className="fixed inset-x-0 top-0 z-20 border-b border-border bg-background/80 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 md:px-5">
         <Link to="/" className="shrink-0" aria-label={`${fullName} home`}>
-          <img
-            src={siteConfig.avatar}
-            alt=""
+          <ChannelAvatar
             width={36}
             height={36}
             className="clip-hud block size-8 border-2 border-primary object-cover md:size-9"
