@@ -23,7 +23,8 @@ Apex Legends, Fortnite, or a link for any other game).
    [theme](#pick-your-theme-one-line) and [OBS overlays](#add-the-overlays-to-obs))
 3. [Put the website online](#3-put-the-website-online)
 4. [Optional: game-specific tips](#4-optional-game-specific-tips)
-5. [FAQ](#faq)
+5. [Let an AI agent do it](#5-let-an-ai-agent-do-it)
+6. [FAQ](#faq)
 
 ---
 
@@ -196,6 +197,28 @@ your text. Click **Surprise me** in the studio for random ideas.
 Each overlay is a page on your site that OBS shows as a **Browser** source. They all
 follow your theme automatically.
 
+**Automatic:** let the kit set up OBS for you. In OBS (28 or newer) open **Tools →
+WebSocket Server Settings**, tick **Enable WebSocket server**, click **Show Connect
+Info**, and put the password in `.env.local` as `OBS_WEBSOCKET_PASSWORD=...`. Then:
+
+```bash
+npm run obs -- --dry-run
+```
+
+```bash
+npm run obs
+```
+
+That creates Starting Soon, Gameplay, Be Right Back and Ending scenes with the overlays
+sized and placed (and lines the webcam frame up with your camera). Run it again any time
+to refresh them. Useful options: `--url https://yoursite.com` (your live site; default
+`siteUrl` or localhost:8080), `--theme "neon pink"`, `--minutes 5`,
+`--gameplay-scene "Scene"` (use your own gameplay scene), `--video 1080p60`,
+`--screenshots` (saves a PNG of each scene), `--list`. It never touches your stream key
+or stream settings, and won't change video settings while you're live.
+
+**By hand:**
+
 1. In OBS, select a scene, click **+** under **Sources** → **Browser**.
 2. Paste the URL and set the size:
 
@@ -327,6 +350,26 @@ The kit works with any game. These tips only matter for certain setups:
 
 ---
 
+## 5. Let an AI agent do it
+
+The step-by-step instructions for AI agents are in [`AGENTS.md`](AGENTS.md), so any
+coding agent that can run commands on your computer can do the setup for you. That
+includes Claude Code, OpenAI Codex, Cursor, GitHub Copilot and Gemini CLI. Claude Code
+and Gemini CLI find them through `CLAUDE.md`, `GEMINI.md` and a Claude skill at
+`.claude/skills/stream-setup/`; the others read `AGENTS.md` directly. Chat-only apps
+in a browser can't reach OBS, so they can only tell you the commands to run.
+
+Open the folder in your agent and say something like _"make my stream look like a
+spooky purple haunted house and set up OBS"_. The agent:
+
+1. Turns your words into a theme and writes it to the config:
+   `npm run theme -- "horror purple green"` (add `--dry-run` to preview).
+2. Checks the site is running (or uses your live URL).
+3. Asks you to enable OBS's WebSocket server and put the password in `.env.local`.
+4. Lists your scenes, shows a dry run, applies it, and checks screenshots of each scene.
+
+The two commands work fine without an agent too.
+
 ## FAQ
 
 **Does the Twitch player work when I'm offline?**
@@ -343,7 +386,8 @@ YouTube or Kick channel to `links` in the config.
 **Where are the secrets / `.env` file?**
 The base site needs none. If you turn on game stats, their API keys go in a
 git-ignored `.env.local` locally and in Cloudflare secrets for the live site (see
-[Game stats](#game-stats-optional)). Your stream key stays in OBS.
+[Game stats](#game-stats-optional)). The OBS WebSocket password for `npm run obs` also
+goes in `.env.local`. Your stream key stays in OBS; nothing in this kit reads it.
 
 ## Tech stack
 
