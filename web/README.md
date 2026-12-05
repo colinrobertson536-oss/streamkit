@@ -352,11 +352,12 @@ The kit works with any game. These tips only matter for certain setups:
 
 ## 5. Let an AI agent do it
 
-The step-by-step instructions for AI agents are in [`AGENTS.md`](AGENTS.md), so any
-coding agent that can run commands on your computer can do the setup for you. That
-includes Claude Code, OpenAI Codex, Cursor, GitHub Copilot and Gemini CLI. Claude Code
-and Gemini CLI find them through `CLAUDE.md`, `GEMINI.md` and a Claude skill at
-`.claude/skills/stream-setup/`; the others read `AGENTS.md` directly. Chat-only apps
+The step-by-step instructions for AI agents are in the repo root's
+[`AGENTS.md`](../AGENTS.md), so any coding agent that can run commands on your computer
+can do the setup for you. That includes Claude Code, OpenAI Codex, Cursor, GitHub Copilot
+and Gemini CLI. Open the whole StreamKit folder (not just `web/`) in your agent. Claude
+Code and Gemini CLI find the instructions through `CLAUDE.md`, `GEMINI.md` and the skills
+in `.claude/skills/`; the others read `AGENTS.md` directly. Chat-only apps
 in a browser can't reach OBS, so they can only tell you the commands to run.
 
 Open the folder in your agent and say something like _"make my stream look like a

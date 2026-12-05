@@ -137,7 +137,7 @@ async function main() {
       console.log("\nDone. Your stream key and stream settings were not touched.");
       if (baseUrl.includes("localhost"))
         console.log(
-          "Keep `npm run dev` running while you stream, or deploy the site and rerun with --url.",
+          "Keep the website running while you stream (`npm run dev` in web/), or deploy it and rerun with --url.",
         );
     }
   } finally {

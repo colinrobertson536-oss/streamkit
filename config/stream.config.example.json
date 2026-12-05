@@ -8,6 +8,6 @@
     "font": "system-ui, 'Segoe UI', sans-serif"
   },
   "alerts": { "durationMs": 6000 },
-  "overlays": { "port": 4455 },
+  "overlays": { "port": 4466 },
   "game": "general"
 }

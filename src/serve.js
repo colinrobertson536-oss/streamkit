@@ -26,7 +26,7 @@ function clean(v, max) {
 
 export function startServer({ port } = {}) {
   const config = loadConfig();
-  port ??= config.overlays?.port ?? 4455;
+  port ??= config.overlays?.port ?? 4466;
 
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://localhost');

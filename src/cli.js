@@ -68,7 +68,7 @@ switch (cmd) {
   }
 
   case 'test-alert': {
-    const port = loadConfig().overlays?.port ?? 4455;
+    const port = loadConfig().overlays?.port ?? 4466;
     const type = flag('type') ?? 'follow';
     const res = await fetch(`http://127.0.0.1:${flag('port') ?? port}/test-alert`, {
       method: 'POST',

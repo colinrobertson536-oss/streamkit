@@ -24,11 +24,48 @@ Copy `config/stream.config.example.json` to `config/stream.config.json`. Set `ch
 ```bash
 npm run plan -- --upload 20          # recommend settings for your computer
 npm run obs -- --upload 20           # write an OBS profile and scene collection into out/obs/
-npm run serve                        # overlays on http://127.0.0.1:4455
+npm run serve                        # overlays on http://127.0.0.1:4466
 npm run test-alert                   # simulate a follow alert in a second terminal
 ```
 
 Add `--game fps` to prefer 60 fps over resolution on slow connections. Copy the generated profile and scene collection into OBS yourself, then check Settings → Output and your sources before streaming. The generated collection uses the local chat and test alerts. Add the themed screens from Theme Studio separately as OBS Browser Sources.
+
+## Set up OBS directly (OBS 28 or newer)
+
+Instead of copying files, StreamKit can build your scenes inside OBS for you over OBS's
+built-in WebSocket server. It creates Starting Soon, Gameplay, Be Right Back and Ending
+scenes with the themed overlays from the channel website, sized and placed. It needs
+Node.js 22.18 or newer and the website running (`npm run dev --prefix web`) or deployed.
+
+1. In OBS open **Tools → WebSocket Server Settings**, tick **Enable WebSocket server**,
+   click **Show Connect Info**, and put the password in `web/.env.local` as
+   `OBS_WEBSOCKET_PASSWORD=...`.
+2. Pick a look in plain words, then preview and apply the OBS changes:
+
+```bash
+npm run theme -- "neon cyberpunk pink"
+```
+
+```bash
+npm run obs:live -- --dry-run
+```
+
+```bash
+npm run obs:live
+```
+
+Options and details are in the [website guide](web/README.md#add-the-overlays-to-obs). It
+never reads your stream key or changes stream settings, and it won't change video settings
+while you're live. The overlay server (`npm run serve`) now uses port 4466, because OBS's
+WebSocket server uses 4455. If your `config/stream.config.json` still says 4455, change it.
+
+## Let an AI agent do it
+
+Open this folder in any coding agent that can run commands on your computer (Claude
+Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI) and say something like _"make my
+stream look like a spooky purple haunted house and set up OBS"_. The instructions are in
+[`AGENTS.md`](AGENTS.md), with `CLAUDE.md`, `GEMINI.md` and Claude skills in
+`.claude/skills/` pointing to them.
 
 ## What each part does
 
@@ -41,7 +78,8 @@ Add `--game fps` to prefer 60 fps over resolution on slow connections. Copy the 
 | Chat overlay | `overlays/chat/` | Anonymous read-only Twitch chat. No login or token. |
 | Alert overlay | `overlays/alerts/` | Simulated follow, sub, and raid pop-ups for testing. Add `?demo` to the URL to preview. |
 | Channel website and Theme Studio | `web/` | Twitch player, schedule, and themed Starting Soon, Be Right Back, Ending, webcam, and chat overlays. |
-| Claude skill | `.claude/skills/streamkit-setup/` (loads automatically when you open the repo in Claude Code) | Walks someone through all of the above. |
+| Live OBS setup and themes | `web/scripts/` (`npm run obs:live`, `npm run theme`) | Builds scenes in OBS over its WebSocket server; turns plain words into a theme. |
+| Agent instructions | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/skills/` | Lets any coding agent walk someone through all of the above. |
 
 ## Theming
 
