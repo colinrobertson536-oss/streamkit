@@ -136,7 +136,8 @@ function DownloadGuide() {
               </p>
             )}
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              Node.js 18+ for the OBS tools, 22.12+ for the website. Install OBS Studio separately.
+              Node.js 18+ for the OBS tools, 22.18+ for the website and one-command setup. Install
+              OBS Studio separately.
             </p>
           </div>
         </section>

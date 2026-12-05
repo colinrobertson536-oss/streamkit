@@ -12,6 +12,7 @@
     "obs": "node src/cli.js obs",
     "obs:live": "npm run --silent obs --prefix web --",
     "theme": "npm run --silent theme --prefix web --",
+    "setup": "npm run --silent personalize --prefix web --",
     "serve": "node src/cli.js serve",
     "test-alert": "node src/cli.js test-alert",
     "pack:kit": "node scripts/pack-kit.js",

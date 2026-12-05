@@ -7,5 +7,12 @@ export async function loadTheme() {
   if (t.background) root.setProperty('--bg', t.background);
   if (t.text) root.setProperty('--text', t.text);
   if (t.font) root.setProperty('--font', t.font);
+  // Web font for the theme (set by `npm run setup`). Only Google Fonts stylesheets are loaded.
+  if (typeof t.fontHref === 'string' && t.fontHref.startsWith('https://fonts.googleapis.com/')) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = t.fontHref;
+    document.head.append(link);
+  }
   return config;
 }

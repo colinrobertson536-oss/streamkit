@@ -1,5 +1,5 @@
 {
-  "name": "streamer-starter-kit",
+  "name": "streamkit-web",
   "private": true,
   "sideEffects": false,
   "type": "module",
@@ -13,7 +13,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "theme": "node scripts/set-theme.ts",
-    "obs": "node scripts/obs-setup.ts"
+    "obs": "node scripts/obs-setup.ts",
+    "personalize": "node scripts/personalize.ts"
   },
   "overrides": {
     "rolldown": "1.2.1"

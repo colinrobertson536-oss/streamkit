@@ -2,11 +2,26 @@
 
 Set up OBS for your streaming computer, preview themed overlays, and give your Twitch channel a website. StreamKit combines the local OBS tools and the Streamer Starter Kit website in one source ZIP.
 
+## Personalize it in one command
+
+Tell StreamKit your channel, name, game and the look you want in plain words. It writes
+the website config and the local overlay config together, so the site, the themed OBS
+screens, and the chat and alert overlays all match.
+
+```bash
+npm run setup -- --channel yourname --name "Your Name" --theme "neon cyberpunk pink" --game Valorant
+```
+
+Add `--accent-name TV` to show part of the name in your theme color, `--site-url` for your
+domain, or `--dry-run` to preview. Shooters get 60 fps stream settings. It needs Node.js
+22.18 or newer and `npm ci --prefix web` once first. Or open the folder in an AI coding agent
+and describe your stream (see [Let an AI agent do it](#let-an-ai-agent-do-it)).
+
 ## Preview the kit
 
 Open `/download` on the channel site to try the overlays, change the upload speed on a sample OBS plan, and see the files and requirements before downloading. The ZIP has the source code and setup guides. Install OBS Studio separately.
 
-To run the preview or set up the website, unzip the kit and run these commands in the `streamkit/` folder with Node.js 22.12 or newer.
+To run the preview or set up the website, unzip the kit and run these commands in the `streamkit/` folder with Node.js 22.18 or newer.
 
 ```bash
 npm ci --prefix web
@@ -83,7 +98,7 @@ stream look like a spooky purple haunted house and set up OBS"_. The instruction
 
 ## Theming
 
-For the local chat and test alerts, edit the colors, font, and brand in `config/stream.config.json`. For the channel site and its browser sources, try a look in Theme Studio and save it to `web/src/config/site.config.ts`.
+`npm run setup` themes everything at once. To change only the look later, run `npm run theme -- "your words"` (website and its OBS screens) or try ideas in Theme Studio. The local chat and test alerts read their colors, font and brand from `config/stream.config.json`, which `npm run setup` fills in for you.
 
 ## Prepare the downloadable ZIP
 
