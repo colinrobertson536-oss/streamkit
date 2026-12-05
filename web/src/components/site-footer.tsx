@@ -1,15 +1,17 @@
 import { Link } from "@tanstack/react-router";
 
-import { fullName, siteConfig, TWITCH_URL } from "@/config/site.config";
+import { fullName, isDemoChannel, siteConfig, TWITCH_URL } from "@/config/site.config";
 
 const { links } = siteConfig;
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-border py-10 text-center text-sm text-muted-foreground">
-      <a href={TWITCH_URL} target="_blank" rel="noreferrer" className="hover:text-primary">
-        twitch.tv/{siteConfig.twitchChannel}
-      </a>
+      {!isDemoChannel && (
+        <a href={TWITCH_URL} target="_blank" rel="noreferrer" className="hover:text-primary">
+          twitch.tv/{siteConfig.twitchChannel}
+        </a>
+      )}
       {links.length > 0 && (
         <p className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
           {links.map((l) => (

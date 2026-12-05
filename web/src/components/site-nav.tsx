@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { fullName, siteConfig } from "@/config/site.config";
+import { channelHomePath, fullName, siteConfig } from "@/config/site.config";
 
 export const SECTION_TABS = [
   { id: "live", label: "Live" },
@@ -19,7 +19,7 @@ export function SiteNav({ active }: { active: string }) {
   return (
     <nav className="fixed inset-x-0 top-0 z-20 border-b border-border bg-background/80 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 md:px-5">
-        <Link to="/" className="shrink-0" aria-label={`${fullName} home`}>
+        <Link to={channelHomePath} className="shrink-0" aria-label={`${fullName} home`}>
           <img
             src={siteConfig.avatar}
             alt=""
@@ -30,7 +30,7 @@ export function SiteNav({ active }: { active: string }) {
         </Link>
         <div className="flex gap-1 text-xs uppercase tracking-widest md:gap-2 md:text-sm">
           {SECTION_TABS.map((t) => (
-            <Link key={t.id} to="/" hash={t.id} className={tabCls(active === t.id)}>
+            <Link key={t.id} to={channelHomePath} hash={t.id} className={tabCls(active === t.id)}>
               {t.label}
             </Link>
           ))}

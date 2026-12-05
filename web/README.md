@@ -139,9 +139,10 @@ npm ci
 npm run dev
 ```
 
-Open <http://localhost:8080>. Use `/download` to explore the kit and `/studio` to preview
-theme changes. The page reloads as you edit files. Run the other website commands in
-this guide from `web/`.
+Open <http://localhost:8080> to explore StreamKit. Use `/channel` to see the channel
+demo and `/studio` to preview theme changes. Set `homepage: "channel"` in the site
+config when you want your own channel website at `/`. The page reloads as you edit
+files. Run the other website commands in this guide from `web/`.
 
 ### Edit one file: `src/config/site.config.ts`
 
@@ -150,6 +151,7 @@ Each setting has a comment explaining it. The main ones:
 
 | Setting | Example | Notes |
 | --- | --- | --- |
+| `homepage` | `"channel"` | The example uses `"kit"` to open the download guide at `/`. Use `"channel"` to put your Twitch site there. The guide is also available at `/download`. |
 | `theme` | `"neon cyberpunk"` | Your whole look in plain words. See [Pick your theme](#pick-your-theme-one-line). |
 | `name` / `nameAccent` | `"Nova"` / `"TV"` | Shown as NovaTV, with "TV" in your theme color. |
 | `twitchChannel` | `"novatv"` | Just the username, not the full URL. |

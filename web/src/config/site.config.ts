@@ -43,6 +43,9 @@ export type StatsSource =
   | { provider: "link"; game: string; url: string; label?: string };
 
 export type SiteConfig = {
+  /** Choose the StreamKit download guide or your Twitch channel website as the home page. */
+  homepage?: "kit" | "channel";
+
   /**
    * Describe the look you want in plain words, and the site AND your OBS overlays
    * restyle to match. Mix a style, colors and extras, for example:
@@ -116,17 +119,20 @@ export type SiteConfig = {
   links: { label: string; url: string }[];
 };
 
+const EXAMPLE_TWITCH_CHANNEL = "yourchannel";
+
 export const siteConfig: SiteConfig = {
+  homepage: "kit",
   theme: "tactical orange",
 
-  name: "Your",
-  nameAccent: "Channel",
+  name: "Stream",
+  nameAccent: "Kit",
   badge: "Live on Twitch",
   description: "Watch live on Twitch, hang out in chat, and check when the next stream starts.",
   siteUrl: "https://example.com",
-  avatar: "/avatar.svg",
+  avatar: "/streamkit.png",
 
-  twitchChannel: "yourchannel",
+  twitchChannel: EXAMPLE_TWITCH_CHANNEL,
 
   game: "",
 
@@ -166,3 +172,5 @@ export const siteConfig: SiteConfig = {
 
 export const TWITCH_URL = `https://www.twitch.tv/${siteConfig.twitchChannel}`;
 export const fullName = `${siteConfig.name}${siteConfig.nameAccent ?? ""}`;
+export const channelHomePath = siteConfig.homepage === "kit" ? "/channel" : "/";
+export const isDemoChannel = siteConfig.twitchChannel === EXAMPLE_TWITCH_CHANNEL;

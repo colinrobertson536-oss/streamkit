@@ -21,6 +21,10 @@ describe("App routing", () => {
   it("matches the download guide", () => {
     expect(router.matchRoutes("/download").at(-1)?.routeId).toBe("/download");
   });
+
+  it("matches the standalone channel demo", () => {
+    expect(router.matchRoutes("/channel").at(-1)?.routeId).toBe("/channel");
+  });
 });
 
 describe("site.config.ts", () => {

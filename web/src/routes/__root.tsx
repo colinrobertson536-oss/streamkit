@@ -93,7 +93,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       // Fonts and colors come from the `theme` text in site.config.ts.
       { rel: "stylesheet", href: siteTheme.fonts.href },
-      { rel: "icon", href: siteConfig.avatar },
     ],
     styles: [{ children: themeCss(siteTheme) }],
   }),
@@ -105,12 +104,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   // OBS overlay pages get a transparent background.
-  const isOverlay = useRouterState({ select: (s) => s.location.pathname.startsWith("/overlay") });
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isOverlay = pathname.startsWith("/overlay");
+  const isKitPage = pathname === "/download" || pathname === "/studio";
   const classes = [siteTheme.mode === "dark" ? "dark" : "", isOverlay ? "overlay" : ""];
   return (
     <html lang="en" className={classes.filter(Boolean).join(" ") || undefined}>
       <head>
         <HeadContent />
+        <link rel="icon" href={isKitPage ? "/streamkit.png" : siteConfig.avatar} />
       </head>
       <body>
         {children}
