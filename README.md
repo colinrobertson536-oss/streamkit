@@ -12,8 +12,9 @@ screens, and the chat and alert overlays all match.
 npm run setup -- --channel yourname --name "Your Name" --theme "neon cyberpunk pink" --game Valorant
 ```
 
-Add `--accent-name TV` to show part of the name in your theme color, `--site-url` for your
-domain, or `--dry-run` to preview. Shooters get 60 fps stream settings. It needs Node.js
+Add `--accent-name TV` to show part of the name in your theme color, `--avatar /logo.png`
+for your logo (put it in `web/public/`), `--site-url` for your domain, or `--dry-run` to
+preview. Shooters get 60 fps stream settings. It needs Node.js
 22.18 or newer and `npm ci --prefix web` once first. Or open the folder in an AI coding agent
 and describe your stream (see [Let an AI agent do it](#let-an-ai-agent-do-it)).
 

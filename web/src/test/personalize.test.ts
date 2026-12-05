@@ -58,6 +58,16 @@ describe("personalize helpers", () => {
       .replace(`twitchChannel: "yourchannel",`, "twitchChannel: EXAMPLE_TWITCH_CHANNEL,");
     const { web } = personalizeSources({ channel: "novatv" }, withHome, kitJson);
     expect(web).toContain(`homepage: "channel",`);
+    expect(
+      personalizeSources(
+        { channel: "novatv" },
+        withHome.replace(`"/avatar.svg"`, `"/streamkit.png"`),
+        kitJson,
+      ).web,
+    ).toContain(`avatar: "/avatar.svg",`);
+    expect(
+      personalizeSources({ channel: "novatv", avatar: "/logo.png" }, webSource, kitJson).web,
+    ).toContain(`avatar: "/logo.png",`);
     expect(web).toContain(`twitchChannel: "novatv",`);
   });
 });

@@ -12,6 +12,7 @@
  *   --game         Main game. Leave out for a variety channel. Shooters get 60 fps settings.
  *   --badge        Label next to the player. Default: "<game> Streamer" or "Live on Twitch".
  *   --site-url     Where the website will live, e.g. https://novatv.com
+ *   --avatar       Your logo: a file in web/public (e.g. /logo.png) or an image URL.
  *   --dry-run      Show what would change without writing anything.
  *   --json         Machine-readable output (for AI agents).
  *
@@ -34,6 +35,7 @@ export type PersonalizeInput = {
   game?: string | undefined;
   badge?: string | undefined;
   siteUrl?: string | undefined;
+  avatar?: string | undefined;
 };
 
 /** Games where 60 fps matters more than resolution. */
@@ -154,6 +156,10 @@ export function personalizeSources(
     game,
   };
   if (input.siteUrl) fields["siteUrl"] = input.siteUrl.trim().replace(/\/+$/, "");
+  const currentAvatar = /^\s*avatar:\s*"([^"]*)"/m.exec(webSource)?.[1];
+  if (input.avatar?.trim()) fields["avatar"] = input.avatar.trim();
+  // The StreamKit logo belongs to the kit's own demo site, not to a streamer's.
+  else if (currentAvatar === "/streamkit.png") fields["avatar"] = "/avatar.svg";
 
   let web = webSource;
   for (const [key, value] of Object.entries(fields)) {
@@ -236,6 +242,7 @@ function main() {
       game: str("game"),
       badge: str("badge"),
       siteUrl: str("site-url"),
+      avatar: str("avatar"),
     },
     readFileSync(WEB_CONFIG, "utf8"),
     readFileSync(kitSource, "utf8"),
