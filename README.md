@@ -2,10 +2,36 @@
 
 Set up OBS for your streaming computer, preview themed overlays, and give your Twitch channel a website. StreamKit combines the local OBS tools and the Streamer Starter Kit website in one source ZIP.
 
+## What you get
+
+**OBS screens in any look you describe.** The same Starting Soon and Be Right Back screens
+in four themes, from `"neon cyberpunk pink"`, `"cozy pastel pink rounded"`, `"dark fantasy
+gold"` and `"ocean teal"`. Your name, countdown and wording follow along.
+
 <p align="center">
-  <img src="web/docs/screenshots/website.png" width="49%" alt="The channel website with the live Twitch player and chat">
-  <img src="web/docs/screenshots/overlay-starting.png" width="49%" alt="The matching Starting Soon OBS overlay">
+  <img src="docs/screenshots/overlay-themes.png" alt="Starting Soon and Be Right Back OBS screens in neon cyberpunk, cozy pastel, dark fantasy and ocean themes">
 </p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/channel-site.png" alt="The channel website with the Twitch player, chat and a Valorant Streamer badge"></td>
+    <td width="50%"><img src="docs/screenshots/theme-studio.png" alt="Theme Studio: type a look in plain words and see colors, fonts and a preview"></td>
+  </tr>
+  <tr>
+    <td><b>Your channel website</b>: live Twitch player, chat, schedule and optional game stats, in your theme.</td>
+    <td><b>Theme Studio</b>: type a look in plain words and preview it before you pick it.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/chat-overlay.png" width="60%" alt="Themed Twitch chat overlay with sample messages"><br><img src="docs/screenshots/alert-overlay.png" alt="Themed new follower alert"></td>
+    <td><img src="docs/screenshots/download-guide.png" alt="The StreamKit download guide page"></td>
+  </tr>
+  <tr>
+    <td><b>Chat and alert overlays</b>: read-only Twitch chat and follow, sub and raid pop-ups that match your theme.</td>
+    <td><b>Download guide</b>: try the overlays and sample OBS settings before downloading.</td>
+  </tr>
+</table>
+
+Screenshots use the sample channel name "NovaTV" from `npm run setup`.
 
 ## Personalize it in one command
 
