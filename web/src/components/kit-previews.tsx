@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Clapperboard, Monitor, Play, Radio } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
+import { ChannelAvatar } from "@/components/channel-avatar";
 import { ThemeBackdrop } from "@/components/theme-backdrop";
 import { fullName, siteConfig } from "@/config/site.config";
 import { OVERLAY_PREVIEWS } from "@/lib/overlay-previews";
@@ -190,7 +191,7 @@ export function ChannelPreview() {
           <ThemeBackdrop theme={siteTheme} />
           <div className="relative mx-auto max-w-xl">
             <div className="flex items-center gap-2">
-              <img src={siteConfig.avatar} alt="" className="clip-hud size-8 object-cover" />
+              <ChannelAvatar className="clip-hud size-8 object-cover" />
               <p className="font-display text-2xl uppercase leading-none">{fullName}</p>
             </div>
             <div className="clip-hud mt-3 grid min-h-28 place-content-center justify-items-center gap-2 border border-border bg-background/90 p-4 sm:min-h-40">

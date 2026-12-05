@@ -16,6 +16,11 @@ The site is configured from a single file and deploys free to Cloudflare. It nee
 API keys, unless you turn on the optional live game stats (CS2, Valorant, Overwatch 2,
 Apex Legends, Fortnite, or a link for any other game).
 
+<p align="center">
+  <img src="docs/screenshots/website.png" width="49%" alt="The channel website with the live Twitch player and chat">
+  <img src="docs/screenshots/overlay-starting.png" width="49%" alt="The matching Starting Soon OBS overlay">
+</p>
+
 **Contents**
 
 1. [Go live: set up streaming from zero](#1-go-live-set-up-streaming-from-zero)
@@ -128,7 +133,7 @@ That's it: you're streaming.
 
 ### Requirements
 
-- [Node.js](https://nodejs.org) 22.12 or newer (includes `npm`)
+- [Node.js](https://nodejs.org) 22.18 or newer (includes `npm`)
 
 ### Get the code running
 
@@ -147,7 +152,15 @@ this guide from `web/`.
 ### Edit one file: `src/config/site.config.ts`
 
 Everything personal lives in [`src/config/site.config.ts`](src/config/site.config.ts).
-Each setting has a comment explaining it. The main ones:
+The quickest start is one command that fills in your name, channel, game and look (it also
+themes StreamKit's local chat and alerts to match):
+
+```bash
+npm run personalize -- --channel yourname --name "Your Name" --theme "cozy pastel pink" --game Minecraft
+```
+
+Then fill in your schedule, links and stats by hand. Each setting has a comment explaining
+it. The main ones:
 
 | Setting | Example | Notes |
 | --- | --- | --- |
@@ -320,7 +333,7 @@ this.
    ```
 
    Wrangler prints your site's address (something like
-   `https://streamer-starter-kit.<you>.workers.dev`). To use your own domain, add it under
+   `https://streamkit-web.<you>.workers.dev`). To use your own domain, add it under
    **Workers & Pages → your worker → Settings → Domains & Routes**.
 3. Put the final address in `siteUrl` in the config, then build and deploy again.
    If you use game stats, add your keys with `npx wrangler secret put <NAME>`.

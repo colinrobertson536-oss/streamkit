@@ -15,6 +15,7 @@ const includedPaths = [
   'LICENSE',
   'README.md',
   'config/stream.config.example.json',
+  'docs',
   'overlays',
   'package.json',
   'scripts',

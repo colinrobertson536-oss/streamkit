@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import { ChannelAvatar } from "@/components/channel-avatar";
 import { ThemeBackdrop } from "@/components/theme-backdrop";
 import { ThemeOverride } from "@/components/theme-override";
 import { themeFor } from "@/lib/theme/site-theme";
@@ -60,9 +61,7 @@ export function ScreenOverlay({ kind, search }: { kind: Kind; search: OverlaySea
       />
 
       <div className="relative flex flex-col items-center text-center" style={{ gap: "1.6vw" }}>
-        <img
-          src={siteConfig.avatar}
-          alt=""
+        <ChannelAvatar
           className="clip-hud border-primary object-cover shadow-glow"
           style={{ width: "9vw", height: "9vw", borderWidth: "0.25vw" }}
         />

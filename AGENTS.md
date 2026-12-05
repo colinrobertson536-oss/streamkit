@@ -24,6 +24,22 @@ This repo turns one line of text ("neon cyberpunk pink", "cozy pastel", "dark fa
 into a full theme for the website and every OBS overlay, and can push those overlays into
 OBS for the user. You run the two CLIs below; you don't hand-edit CSS.
 
+### 0. Personalize everything in one command
+
+Ask for their Twitch channel, display name, main game and the look they want, then run:
+
+```bash
+npm run setup -- --channel <twitch name> --name "<display name>" [--accent-name "<suffix>"] \
+  --theme "<theme words>" [--game "<main game>"] [--site-url https://...] --dry-run --json
+```
+
+Check the output, then run it again without `--dry-run`. It writes the website config
+(`web/src/config/site.config.ts`: name, channel, theme, badge, description, game) and the
+local overlay config (`config/stream.config.json`: channel, brand, matching accent,
+background and font, and `fps` for fast shooters). Their schedule, links and game stats stay
+as they are; edit those in `site.config.ts` if they give you details. Pick the theme words as
+described in step 1. To change only the look later, use `npm run theme`.
+
 ### 1. Theme from the user's prompt
 
 1. Turn the request into short theme text: a preset or vibe plus colors and modifiers.

@@ -2,11 +2,58 @@
 
 Set up OBS for your streaming computer, preview themed overlays, and give your Twitch channel a website. StreamKit combines the local OBS tools and the Streamer Starter Kit website in one source ZIP.
 
+## What you get
+
+**OBS screens in any look you describe.** The same Starting Soon and Be Right Back screens
+in four themes, from `"neon cyberpunk pink"`, `"cozy pastel pink rounded"`, `"dark fantasy
+gold"` and `"ocean teal"`. Your name, countdown and wording follow along.
+
+<p align="center">
+  <img src="docs/screenshots/overlay-themes.png" alt="Starting Soon and Be Right Back OBS screens in neon cyberpunk, cozy pastel, dark fantasy and ocean themes">
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/channel-site.png" alt="The channel website with the Twitch player, chat and a Valorant Streamer badge"></td>
+    <td width="50%"><img src="docs/screenshots/theme-studio.png" alt="Theme Studio: type a look in plain words and see colors, fonts and a preview"></td>
+  </tr>
+  <tr>
+    <td><b>Your channel website</b>: live Twitch player, chat, schedule and optional game stats, in your theme.</td>
+    <td><b>Theme Studio</b>: type a look in plain words and preview it before you pick it.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/chat-overlay.png" width="60%" alt="Themed Twitch chat overlay with sample messages"><br><img src="docs/screenshots/alert-overlay.png" alt="Themed new follower alert"></td>
+    <td><img src="docs/screenshots/download-guide.png" alt="The StreamKit download guide page"></td>
+  </tr>
+  <tr>
+    <td><b>Chat and alert overlays</b>: read-only Twitch chat and follow, sub and raid pop-ups that match your theme.</td>
+    <td><b>Download guide</b>: try the overlays and sample OBS settings before downloading.</td>
+  </tr>
+</table>
+
+Screenshots use the sample channel name "NovaTV" from `npm run setup`.
+
+## Personalize it in one command
+
+Tell StreamKit your channel, name, game and the look you want in plain words. It writes
+the website config and the local overlay config together, so the site, the themed OBS
+screens, and the chat and alert overlays all match.
+
+```bash
+npm run setup -- --channel yourname --name "Your Name" --theme "neon cyberpunk pink" --game Valorant
+```
+
+Add `--accent-name TV` to show part of the name in your theme color, `--avatar /logo.png`
+for your logo (put it in `web/public/`), `--site-url` for your domain, or `--dry-run` to
+preview. Shooters get 60 fps stream settings. It needs Node.js
+22.18 or newer and `npm ci --prefix web` once first. Or open the folder in an AI coding agent
+and describe your stream (see [Let an AI agent do it](#let-an-ai-agent-do-it)).
+
 ## Preview the kit
 
 Open `/download` on the channel site to try the overlays, change the upload speed on a sample OBS plan, and see the files and requirements before downloading. The ZIP has the source code and setup guides. Install OBS Studio separately.
 
-To run the preview or set up the website, unzip the kit and run these commands in the `streamkit/` folder with Node.js 22.12 or newer.
+To run the preview or set up the website, unzip the kit and run these commands in the `streamkit/` folder with Node.js 22.18 or newer.
 
 ```bash
 npm ci --prefix web
@@ -83,7 +130,7 @@ stream look like a spooky purple haunted house and set up OBS"_. The instruction
 
 ## Theming
 
-For the local chat and test alerts, edit the colors, font, and brand in `config/stream.config.json`. For the channel site and its browser sources, try a look in Theme Studio and save it to `web/src/config/site.config.ts`.
+`npm run setup` themes everything at once. To change only the look later, run `npm run theme -- "your words"` (website and its OBS screens) or try ideas in Theme Studio. The local chat and test alerts read their colors, font and brand from `config/stream.config.json`, which `npm run setup` fills in for you.
 
 ## Prepare the downloadable ZIP
 
