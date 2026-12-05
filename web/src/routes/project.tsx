@@ -2,14 +2,14 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { pageHead } from "@/lib/seo";
-import { fullName, siteConfig, TWITCH_URL } from "@/config/site.config";
+import { channelHomePath, fullName, siteConfig, TWITCH_URL } from "@/config/site.config";
 
 const { project } = siteConfig;
 
 export const Route = createFileRoute("/project")({
   // The project page is optional: with `project: null` in site.config.ts it sends visitors home.
   beforeLoad: () => {
-    if (!project) throw redirect({ to: "/" });
+    if (!project) throw redirect({ to: channelHomePath });
   },
   head: () =>
     project

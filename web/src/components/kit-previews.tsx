@@ -3,7 +3,7 @@ import { ArrowUpRight, Clapperboard, Monitor, Play, Radio } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import { ThemeBackdrop } from "@/components/theme-backdrop";
-import { fullName, siteConfig } from "@/config/site.config";
+import { channelHomePath, fullName, siteConfig } from "@/config/site.config";
 import { OVERLAY_PREVIEWS } from "@/lib/overlay-previews";
 import { siteTheme } from "@/lib/theme/site-theme";
 import { recommend } from "../../../src/recommend.js";
@@ -220,7 +220,7 @@ export function ChannelPreview() {
         label="Edit your channel details in"
         value="web/src/config/site.config.ts"
       >
-        <Link to="/" className={detailLink}>
+        <Link to={channelHomePath} className={detailLink}>
           Open channel site <ArrowUpRight aria-hidden="true" className="size-4" />
         </Link>
       </PreviewDetails>

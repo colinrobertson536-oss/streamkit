@@ -4,7 +4,7 @@ Set up OBS for your streaming computer, preview themed overlays, and give your T
 
 ## Preview the kit
 
-Open `/download` on the channel site to try the overlays, change the upload speed on a sample OBS plan, and see the files and requirements before downloading. The ZIP has the source code and setup guides. Install OBS Studio separately.
+Open the StreamKit home page to try the overlays, change the upload speed on a sample OBS plan, and see the files and requirements before downloading. The ZIP has the source code and setup guides. Install OBS Studio separately.
 
 To run the preview or set up the website, unzip the kit and run these commands in the `streamkit/` folder with Node.js 22.12 or newer.
 
@@ -13,7 +13,7 @@ npm ci --prefix web
 npm run dev --prefix web
 ```
 
-Open [the download guide](http://localhost:8080/download), [the channel site](http://localhost:8080/), or [Theme Studio](http://localhost:8080/studio). The [website and OBS setup guide](web/README.md) covers Twitch, OBS Browser Sources, branding, and deployment.
+Open [StreamKit](http://localhost:8080/), [the channel demo](http://localhost:8080/channel), or [Theme Studio](http://localhost:8080/studio). When you’re ready to use the site for your own channel, set `homepage: "channel"` in `web/src/config/site.config.ts`. The [website and OBS setup guide](web/README.md) covers Twitch, OBS Browser Sources, branding, and deployment.
 
 ## Run the local OBS tools
 

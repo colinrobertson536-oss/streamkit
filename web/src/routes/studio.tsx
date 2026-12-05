@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import { ThemeOverride } from "@/components/theme-override";
-import { siteConfig } from "@/config/site.config";
+import { channelHomePath, siteConfig } from "@/config/site.config";
 import { OVERLAY_PREVIEWS } from "@/lib/overlay-previews";
 import { buildTheme, COLOR_WORDS, PRESETS } from "@/lib/theme/engine";
 
@@ -90,8 +90,8 @@ function Studio() {
       <ThemeOverride theme={theme} />
       <div className="mx-auto max-w-6xl px-5 py-12">
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
-          <Link to="/" className="hover:text-primary">
-            ← Back to site
+          <Link to={channelHomePath} className="hover:text-primary">
+            ← Channel site
           </Link>
           <Link to="/download" className="hover:text-primary">
             Download guide

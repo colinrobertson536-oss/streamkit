@@ -1,6 +1,6 @@
 import { fullName, siteConfig } from "@/config/site.config";
 
-export const SITE_URL = siteConfig.siteUrl;
+const SITE_URL = siteConfig.siteUrl;
 
 export function pageHead({
   path,
@@ -9,7 +9,7 @@ export function pageHead({
   image,
   imageAlt,
 }: {
-  path: "/" | "/project";
+  path: "/" | "/channel" | "/project";
   title: string;
   description: string;
   image: string;
@@ -30,11 +30,35 @@ export function pageHead({
       { property: "og:description", content: description },
       { property: "og:image", content: imageUrl },
       { property: "og:image:alt", content: imageAlt },
-      { name: "twitter:card", content: path === "/" ? "summary" : "summary_large_image" },
+      { name: "twitter:card", content: path === "/project" ? "summary_large_image" : "summary" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
       { name: "twitter:image", content: imageUrl },
       { name: "twitter:image:alt", content: imageAlt },
+    ],
+  };
+}
+
+export function channelHomeHead(path: "/" | "/channel") {
+  const { avatar, description, game } = siteConfig;
+  return {
+    ...pageHead({
+      path,
+      title: `${fullName} | Live${game ? ` ${game}` : ""} Streams & Schedule`,
+      description,
+      image: avatar,
+      imageAlt: `${fullName} channel logo`,
+    }),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: fullName,
+          url: new URL(path, SITE_URL).href,
+        }),
+      },
     ],
   };
 }

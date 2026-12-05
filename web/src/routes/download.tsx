@@ -14,11 +14,13 @@ import {
 
 import { ChannelPreview, OverlayPreview, PlanPreview } from "@/components/kit-previews";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { channelHomePath } from "@/config/site.config";
 
 export const Route = createFileRoute("/download")({
   head: () => ({
     meta: [
-      { title: "StreamKit Download Guide" },
+      { title: "StreamKit | OBS tools and Twitch website" },
+      { name: "author", content: "StreamKit" },
       {
         name: "description",
         content:
@@ -81,7 +83,7 @@ function DownloadGuide() {
               Theme Studio
             </Link>
             <Link
-              to="/"
+              to={channelHomePath}
               className={`inline-flex min-h-10 items-center gap-1 rounded-sm text-sm text-muted-foreground hover:text-foreground ${focus}`}
             >
               Channel site <ArrowUpRight aria-hidden="true" className="size-3.5" />
@@ -100,11 +102,11 @@ function DownloadGuide() {
               id="download-heading"
               className="font-display text-[clamp(3.75rem,8.5vw,7.5rem)] uppercase leading-[0.82]"
             >
-              See what’s in <span className="block text-primary">your kit.</span>
+              Stream<span className="text-primary">Kit</span>
             </h1>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Try the OBS overlays, see what settings StreamKit recommends, and preview the Twitch
-              channel website. It all comes in one ZIP.
+              Set up OBS for your PC, preview themed overlays, and build a Twitch channel website.
+              See what comes in the ZIP before you download.
             </p>
           </div>
 
@@ -128,7 +130,7 @@ function DownloadGuide() {
               </a>
             ) : (
               <p className="mt-4 text-sm text-muted-foreground">
-                This preview has no ZIP attached.
+                ZIP download unavailable in this build.
               </p>
             )}
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">

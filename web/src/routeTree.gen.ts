@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChannelRouteImport } from './routes/channel'
 import { Route as DownloadRouteImport } from './routes/download'
 import { Route as ProjectRouteImport } from './routes/project'
 import { Route as StudioRouteImport } from './routes/studio'
@@ -22,6 +23,11 @@ import { Route as OverlayWebcamRouteImport } from './routes/overlay/webcam'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChannelRoute = ChannelRouteImport.update({
+  id: '/channel',
+  path: '/channel',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DownloadRoute = DownloadRouteImport.update({
@@ -67,6 +73,7 @@ const OverlayWebcamRoute = OverlayWebcamRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/channel': typeof ChannelRoute
   '/download': typeof DownloadRoute
   '/project': typeof ProjectRoute
   '/studio': typeof StudioRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/channel': typeof ChannelRoute
   '/download': typeof DownloadRoute
   '/project': typeof ProjectRoute
   '/studio': typeof StudioRoute
@@ -90,6 +98,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/channel': typeof ChannelRoute
   '/download': typeof DownloadRoute
   '/project': typeof ProjectRoute
   '/studio': typeof StudioRoute
@@ -103,6 +112,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/channel'
     | '/download'
     | '/project'
     | '/studio'
@@ -114,6 +124,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/channel'
     | '/download'
     | '/project'
     | '/studio'
@@ -125,6 +136,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/channel'
     | '/download'
     | '/project'
     | '/studio'
@@ -137,6 +149,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChannelRoute: typeof ChannelRoute
   DownloadRoute: typeof DownloadRoute
   ProjectRoute: typeof ProjectRoute
   StudioRoute: typeof StudioRoute
@@ -154,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/channel': {
+      id: '/channel'
+      path: '/channel'
+      fullPath: '/channel'
+      preLoaderRoute: typeof ChannelRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/download': {
@@ -217,6 +237,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChannelRoute: ChannelRoute,
   DownloadRoute: DownloadRoute,
   ProjectRoute: ProjectRoute,
   StudioRoute: StudioRoute,

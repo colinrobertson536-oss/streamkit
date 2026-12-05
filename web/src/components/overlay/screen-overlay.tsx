@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { ThemeBackdrop } from "@/components/theme-backdrop";
 import { ThemeOverride } from "@/components/theme-override";
 import { themeFor } from "@/lib/theme/site-theme";
-import { fullName, siteConfig } from "@/config/site.config";
+import { fullName, isDemoChannel, siteConfig } from "@/config/site.config";
 import type { OverlaySearch } from "./search";
 
 type Kind = "starting" | "brb" | "ending";
@@ -107,7 +107,9 @@ export function ScreenOverlay({ kind, search }: { kind: Kind; search: OverlaySea
         className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center text-muted-foreground"
         style={{ gap: "2.5vw", padding: "2vw", fontSize: "1.1vw" }}
       >
-        <span className="text-foreground">twitch.tv/{siteConfig.twitchChannel}</span>
+        {!isDemoChannel && (
+          <span className="text-foreground">twitch.tv/{siteConfig.twitchChannel}</span>
+        )}
         {siteConfig.links.map((l) => (
           <span key={l.url}>
             {l.label}: {l.url.replace(/^https?:\/\/(www\.)?/, "")}
