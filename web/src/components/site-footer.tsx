@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+
 import { fullName, siteConfig, TWITCH_URL } from "@/config/site.config";
 
 const { links } = siteConfig;
@@ -23,6 +25,11 @@ export function SiteFooter() {
           ))}
         </p>
       )}
+      <p className="mt-2">
+        <Link to="/download" className="hover:text-primary">
+          StreamKit download guide
+        </Link>
+      </p>
       <p className="mt-2">
         © {new Date().getFullYear()} {fullName}. GG.
       </p>

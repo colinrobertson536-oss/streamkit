@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import { ThemeOverride } from "@/components/theme-override";
 import { siteConfig } from "@/config/site.config";
+import { OVERLAY_PREVIEWS } from "@/lib/overlay-previews";
 import { buildTheme, COLOR_WORDS, PRESETS } from "@/lib/theme/engine";
 
 /**
@@ -28,19 +29,6 @@ const EXAMPLES = [
   "minimal #7c3aed",
   "ocean summer",
   "hacker matrix",
-];
-
-const OVERLAYS = [
-  { path: "/overlay/starting", label: "Starting Soon", size: "1920×1080", extra: "minutes=5" },
-  { path: "/overlay/brb", label: "Be Right Back", size: "1920×1080", extra: "" },
-  { path: "/overlay/ending", label: "Ending", size: "1920×1080", extra: "" },
-  {
-    path: "/overlay/webcam",
-    label: "Webcam frame",
-    size: "same as your camera, e.g. 640×360",
-    extra: "",
-  },
-  { path: "/overlay/chat", label: "Chat", size: "420×700", extra: "demo=1&size=14" },
 ];
 
 function surprise(): string {
@@ -101,9 +89,14 @@ function Studio() {
     <main className="min-h-screen bg-background font-sans text-foreground">
       <ThemeOverride theme={theme} />
       <div className="mx-auto max-w-6xl px-5 py-12">
-        <Link to="/" className="text-sm text-muted-foreground hover:text-primary">
-          ← Back to site
-        </Link>
+        <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+          <Link to="/" className="hover:text-primary">
+            ← Back to site
+          </Link>
+          <Link to="/download" className="hover:text-primary">
+            Download guide
+          </Link>
+        </div>
         <p className="mt-6 text-sm tracking-[0.3em] text-primary">// THEME STUDIO</p>
         <h1 className="font-display text-glow text-6xl uppercase leading-none md:text-7xl">
           Describe your look
@@ -199,9 +192,9 @@ function Studio() {
           <code>npm run dev</code> running) while you stream.
         </p>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {OVERLAYS.map((o) => {
+          {OVERLAY_PREVIEWS.map((o) => {
             const url = `${origin}${o.path}`;
-            const params = new URLSearchParams(o.extra);
+            const params = new URLSearchParams(o.demo);
             params.set("theme", previewText);
             const isChat = o.path.endsWith("chat");
             const isCam = o.path.endsWith("webcam");

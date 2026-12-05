@@ -4,4 +4,5 @@ node_modules/
 !.env.example
 config/stream.config.json
 out/
+/web/src/downloads/
 .DS_Store

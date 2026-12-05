@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DownloadRouteImport } from './routes/download'
 import { Route as ProjectRouteImport } from './routes/project'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as OverlayBrbRouteImport } from './routes/overlay/brb'
@@ -21,6 +22,11 @@ import { Route as OverlayWebcamRouteImport } from './routes/overlay/webcam'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DownloadRoute = DownloadRouteImport.update({
+  id: '/download',
+  path: '/download',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectRoute = ProjectRouteImport.update({
@@ -61,6 +67,7 @@ const OverlayWebcamRoute = OverlayWebcamRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/download': typeof DownloadRoute
   '/project': typeof ProjectRoute
   '/studio': typeof StudioRoute
   '/overlay/brb': typeof OverlayBrbRoute
@@ -71,6 +78,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/download': typeof DownloadRoute
   '/project': typeof ProjectRoute
   '/studio': typeof StudioRoute
   '/overlay/brb': typeof OverlayBrbRoute
@@ -82,6 +90,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/download': typeof DownloadRoute
   '/project': typeof ProjectRoute
   '/studio': typeof StudioRoute
   '/overlay/brb': typeof OverlayBrbRoute
@@ -94,6 +103,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/download'
     | '/project'
     | '/studio'
     | '/overlay/brb'
@@ -104,6 +114,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/download'
     | '/project'
     | '/studio'
     | '/overlay/brb'
@@ -114,6 +125,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/download'
     | '/project'
     | '/studio'
     | '/overlay/brb'
@@ -125,6 +137,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DownloadRoute: typeof DownloadRoute
   ProjectRoute: typeof ProjectRoute
   StudioRoute: typeof StudioRoute
   OverlayBrbRoute: typeof OverlayBrbRoute
@@ -141,6 +154,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/download': {
+      id: '/download'
+      path: '/download'
+      fullPath: '/download'
+      preLoaderRoute: typeof DownloadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/project': {
@@ -197,6 +217,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DownloadRoute: DownloadRoute,
   ProjectRoute: ProjectRoute,
   StudioRoute: StudioRoute,
   OverlayBrbRoute: OverlayBrbRoute,

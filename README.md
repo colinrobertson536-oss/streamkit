@@ -1,22 +1,34 @@
-# streamkit
+# StreamKit
 
-Set up a live stream that fits your PC. streamkit detects your hardware, picks sensible OBS settings, and serves a themeable chat box and follow/sub/raid pop-ups you add to OBS as browser sources.
+Set up OBS for your streaming computer, preview themed overlays, and give your Twitch channel a website. StreamKit combines the local OBS tools and the Streamer Starter Kit website in one source ZIP.
 
-**Status: early scaffold (v0.1).** Hardware detection, settings recommendations, OBS file generation, a chat overlay and an alert overlay (driven by test alerts) work. Real Twitch follow/sub/raid alerts are not built yet.
+## Preview the kit
 
-No dependencies. Needs Node 18 or newer.
+Open `/download` on the channel site to try the overlays, change the upload speed on a sample OBS plan, and see the files and requirements before downloading. The ZIP has the source code and setup guides. Install OBS Studio separately.
 
-## Quick start
+To run the preview or set up the website, unzip the kit and run these commands in the `streamkit/` folder with Node.js 22.12 or newer.
 
 ```bash
-npm run plan -- --upload 20          # what settings suit this PC?
-cp config/stream.config.example.json config/stream.config.json   # then edit it
-npm run obs  -- --upload 20          # writes OBS files into out/obs/
-npm run serve                        # overlays on http://127.0.0.1:4455
-npm run test-alert                   # fires a fake follow alert
+npm ci --prefix web
+npm run dev --prefix web
 ```
 
-Add `--game fps` to prefer 60fps over resolution on slow connections.
+Open [the download guide](http://localhost:8080/download), [the channel site](http://localhost:8080/), or [Theme Studio](http://localhost:8080/studio). The [website and OBS setup guide](web/README.md) covers Twitch, OBS Browser Sources, branding, and deployment.
+
+## Run the local OBS tools
+
+Install Node.js 18 or newer and open a terminal in the `streamkit/` folder on your streaming computer. The tools run without any npm dependencies.
+
+Copy `config/stream.config.example.json` to `config/stream.config.json`. Set `channel` to your Twitch username. Use your measured upload speed in Mbps in the commands below.
+
+```bash
+npm run plan -- --upload 20          # recommend settings for your computer
+npm run obs -- --upload 20           # write an OBS profile and scene collection into out/obs/
+npm run serve                        # overlays on http://127.0.0.1:4455
+npm run test-alert                   # simulate a follow alert in a second terminal
+```
+
+Add `--game fps` to prefer 60 fps over resolution on slow connections. Copy the generated profile and scene collection into OBS yourself, then check Settings → Output and your sources before streaming. The generated collection uses the local chat and test alerts. Add the themed screens from Theme Studio separately as OBS Browser Sources.
 
 ## What each part does
 
@@ -27,19 +39,24 @@ Add `--game fps` to prefer 60fps over resolution on slow connections.
 | OBS files | `src/obs.js` | Writes a profile (`basic.ini`) and scene collection into `out/obs/`. Copy them into OBS yourself. Best effort, so check Settings > Output after importing. |
 | Overlay server | `src/serve.js` | Local only (127.0.0.1). Serves `overlays/`, `/config.json`, and an event stream for alerts. |
 | Chat overlay | `overlays/chat/` | Anonymous read-only Twitch chat. No login or token. |
-| Alert overlay | `overlays/alerts/` | Queued pop-ups. Add `?demo` to the URL to preview. |
+| Alert overlay | `overlays/alerts/` | Simulated follow, sub, and raid pop-ups for testing. Add `?demo` to the URL to preview. |
+| Channel website and Theme Studio | `web/` | Twitch player, schedule, and themed Starting Soon, Be Right Back, Ending, webcam, and chat overlays. |
 | Claude skill | `.claude/skills/streamkit-setup/` (loads automatically when you open the repo in Claude Code) | Walks someone through all of the above. |
 
 ## Theming
 
-Edit `config/stream.config.json`: `theme.accent`, `theme.background`, `theme.text`, `theme.font`, `brand.name`, `alerts.durationMs`. Overlays pick changes up on reload.
+For the local chat and test alerts, edit the colors, font, and brand in `config/stream.config.json`. For the channel site and its browser sources, try a look in Theme Studio and save it to `web/src/config/site.config.ts`.
+
+## Prepare the downloadable ZIP
+
+From a Git checkout of the combined repo, run `npm run pack:kit` from the root before starting or building the website. It packages the committed source from `HEAD` into `web/src/downloads/streamkit.zip`, which adds the Download ZIP button to `/download`. Run it again after committing changes to the kit. Local configs, installed dependencies, and generated OBS files are outside the archive.
 
 ## Roadmap
 
 - [ ] Real follow / sub / raid alerts via Twitch EventSub (needs a registered Twitch app; see `.env.example`)
 - [ ] Verify generated OBS files on Windows with NVIDIA, AMD and Intel machines
 - [ ] Measure upload speed instead of asking for it
-- [ ] Schedule and "starting soon" overlays
+- [ ] Serve the Starting Soon, Be Right Back, and Ending screens from the local overlay server
 - [ ] Windows installer / one-click launcher
 
 ## Security notes

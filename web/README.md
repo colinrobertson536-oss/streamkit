@@ -1,5 +1,8 @@
 # Streamer Starter Kit
 
+This is the channel website and Theme Studio for [StreamKit](../README.md). The
+hardware detection, OBS profile generator, and local overlays run from the repo root.
+
 Everything you need to start streaming any game on Twitch: a from-zero setup guide, a
 ready-made website for your channel, and matching OBS overlays (Starting Soon, Be Right
 Back, Ending, a webcam frame and a live chat box).
@@ -124,19 +127,21 @@ That's it: you're streaming.
 
 ### Requirements
 
-- [Node.js](https://nodejs.org) 22 or newer (includes `npm`)
-- [Git](https://git-scm.com), or [GitHub Desktop](https://desktop.github.com)
+- [Node.js](https://nodejs.org) 22.12 or newer (includes `npm`)
 
 ### Get the code running
 
+From the root of the extracted StreamKit ZIP or your checkout, run the following commands.
+
 ```sh
-git clone https://github.com/colinrobertson536-oss/streamer-starter-kit.git
-cd streamer-starter-kit
-npm install
+cd web
+npm ci
 npm run dev
 ```
 
-Open <http://localhost:8080>. The page reloads as you edit files.
+Open <http://localhost:8080>. Use `/download` to explore the kit and `/studio` to preview
+theme changes. The page reloads as you edit files. Run the other website commands in
+this guide from `web/`.
 
 ### Edit one file: `src/config/site.config.ts`
 
@@ -298,8 +303,8 @@ this.
    If you use game stats, add your keys with `npx wrangler secret put <NAME>`.
 4. Add the link to your Twitch **About** panel and your social bios.
 
-**Prefer no command line?** Import this repo into [Lovable](https://lovable.dev)
-(it was originally built there), edit it in the browser, and publish with one click.
+To attach the source ZIP to `/download`, follow [the packaging steps](../README.md#prepare-the-downloadable-zip)
+before building the site.
 
 ---
 

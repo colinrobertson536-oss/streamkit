@@ -17,6 +17,10 @@ describe("App routing", () => {
   it("matches /project (it redirects home when no project is configured)", () => {
     expect(router.matchRoutes("/project").at(-1)?.routeId).toBe("/project");
   });
+
+  it("matches the download guide", () => {
+    expect(router.matchRoutes("/download").at(-1)?.routeId).toBe("/download");
+  });
 });
 
 describe("site.config.ts", () => {
