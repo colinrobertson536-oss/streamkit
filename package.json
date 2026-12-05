@@ -12,6 +12,7 @@
     "obs": "node src/cli.js obs",
     "serve": "node src/cli.js serve",
     "test-alert": "node src/cli.js test-alert",
-    "test": "node --test"
+    "pack:kit": "node scripts/pack-kit.js",
+    "test": "node --test test"
   }
 }
