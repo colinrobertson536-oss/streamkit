@@ -49,6 +49,17 @@ describe("personalize helpers", () => {
     );
     expect(replaceField(src, "missing", "x")).toBeNull();
   });
+
+  it("also replaces a bare constant and switches the home page to the channel", () => {
+    const src = `x = {\n  homepage: "kit",\n  twitchChannel: EXAMPLE_TWITCH_CHANNEL,\n};`;
+    expect(replaceField(src, "twitchChannel", "novatv")).toContain(`twitchChannel: "novatv",`);
+    const withHome = webSource
+      .replace(`  theme: "tactical orange",`, `  homepage: "kit",\n  theme: "tactical orange",`)
+      .replace(`twitchChannel: "yourchannel",`, "twitchChannel: EXAMPLE_TWITCH_CHANNEL,");
+    const { web } = personalizeSources({ channel: "novatv" }, withHome, kitJson);
+    expect(web).toContain(`homepage: "channel",`);
+    expect(web).toContain(`twitchChannel: "novatv",`);
+  });
 });
 
 describe("personalizeSources", () => {

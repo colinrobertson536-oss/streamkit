@@ -59,11 +59,17 @@ export function normalizeChannel(input: string): string {
   return name.toLowerCase();
 }
 
-/** Replaces the string value of a top-level `key: "..."` line. Returns null if missing. */
+/**
+ * Replaces the value of a `key: "..."` line (a quoted string or a bare constant such as
+ * `EXAMPLE_TWITCH_CHANNEL`) with a string. Returns null if there is no such line.
+ */
 export function replaceField(source: string, key: string, value: string): string | null {
-  const re = new RegExp(`^(\\s*${key}:\\s*)(["'\`])((?:\\\\.|(?!\\2).)*)\\2(\\s*,)`, "m");
+  const re = new RegExp(
+    `^(\\s*${key}:\\s*)(?:(["'\`])(?:\\\\.|(?!\\2).)*\\2|[A-Za-z_$][\\w$.]*)(\\s*,)`,
+    "m",
+  );
   if (!re.test(source)) return null;
-  return source.replace(re, (_m, lead: string, _q, _old, tail: string) => {
+  return source.replace(re, (_m, lead: string, _q, tail: string) => {
     return `${lead}${JSON.stringify(value)}${tail}`;
   });
 }
@@ -155,6 +161,9 @@ export function personalizeSources(
     if (next === null) throw new Error(`Couldn't find "${key}:" in site.config.ts.`);
     web = next;
   }
+  // A personalized kit is a streamer's site, so their channel page becomes the home page
+  // (only if this version of the config has the option).
+  web = replaceField(web, "homepage", "channel") ?? web;
 
   const accent = oklchToHex(theme.vars.primary);
   const kit = JSON.parse(kitJson) as Record<string, unknown> & {
