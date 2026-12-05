@@ -2,6 +2,11 @@
 
 Set up OBS for your streaming computer, preview themed overlays, and give your Twitch channel a website. StreamKit combines the local OBS tools and the Streamer Starter Kit website in one source ZIP.
 
+<p align="center">
+  <img src="web/docs/screenshots/website.png" width="49%" alt="The channel website with the live Twitch player and chat">
+  <img src="web/docs/screenshots/overlay-starting.png" width="49%" alt="The matching Starting Soon OBS overlay">
+</p>
+
 ## Personalize it in one command
 
 Tell StreamKit your channel, name, game and the look you want in plain words. It writes

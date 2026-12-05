@@ -16,6 +16,11 @@ The site is configured from a single file and deploys free to Cloudflare. It nee
 API keys, unless you turn on the optional live game stats (CS2, Valorant, Overwatch 2,
 Apex Legends, Fortnite, or a link for any other game).
 
+<p align="center">
+  <img src="docs/screenshots/website.png" width="49%" alt="The channel website with the live Twitch player and chat">
+  <img src="docs/screenshots/overlay-starting.png" width="49%" alt="The matching Starting Soon OBS overlay">
+</p>
+
 **Contents**
 
 1. [Go live: set up streaming from zero](#1-go-live-set-up-streaming-from-zero)
