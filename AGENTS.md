@@ -17,3 +17,7 @@
   `font-display`...) instead of hardcoded colors or fonts so every theme works.
 - OBS overlays live in `src/routes/overlay/`; they must stay transparent where the
   stream shows through, and accept `?theme=` for previews in `/studio`.
+- To theme the site or set up OBS for a user, follow `.claude/skills/stream-setup/SKILL.md`
+  (`npm run theme`, `npm run obs`). OBS code lives in `scripts/lib/`, with a fake-OBS test
+  in `src/test/obs-setup.test.ts`. It must never read or set the stream key or stream
+  service settings, or remove the user's own scenes and sources.
