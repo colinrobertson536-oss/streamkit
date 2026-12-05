@@ -347,10 +347,15 @@ The kit works with any game. These tips only matter for certain setups:
 
 ## 5. Let an AI agent do it
 
-The repo ships an agent skill at
-[`.claude/skills/stream-setup/SKILL.md`](.claude/skills/stream-setup/SKILL.md). Open the
-folder in Claude Code (or any agent that reads skills or `AGENTS.md`) and say something
-like _"make my stream look like a spooky purple haunted house and set up OBS"_. The agent:
+The step-by-step instructions for AI agents are in [`AGENTS.md`](AGENTS.md), so any
+coding agent that can run commands on your computer can do the setup for you. That
+includes Claude Code, OpenAI Codex, Cursor, GitHub Copilot and Gemini CLI. Claude Code
+and Gemini CLI find them through `CLAUDE.md`, `GEMINI.md` and a Claude skill at
+`.claude/skills/stream-setup/`; the others read `AGENTS.md` directly. Chat-only apps
+in a browser can't reach OBS, so they can only tell you the commands to run.
+
+Open the folder in your agent and say something like _"make my stream look like a
+spooky purple haunted house and set up OBS"_. The agent:
 
 1. Turns your words into a theme and writes it to the config:
    `npm run theme -- "horror purple green"` (add `--dry-run` to preview).

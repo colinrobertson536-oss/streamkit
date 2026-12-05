@@ -1,4 +1,82 @@
-# Notes for coding agents
+# Instructions for AI agents
+
+These instructions are for any coding agent (Claude Code, Codex, Cursor, Copilot, Gemini
+CLI and others). You need to run terminal commands on the user's computer, the same one
+that runs OBS.
+
+## Theme a stream and set up OBS
+
+Use this when the user asks to theme, restyle or set up their stream, overlays or OBS
+("make my stream look like X", "set up OBS for me", "new overlay theme").
+
+This repo turns one line of text ("neon cyberpunk pink", "cozy pastel", "dark fantasy gold")
+into a full theme for the website and every OBS overlay, and can push those overlays into
+OBS for the user. You run the two CLIs below; you don't hand-edit CSS.
+
+### 1. Theme from the user's prompt
+
+1. Turn the request into short theme text: a preset or vibe plus colors and modifiers.
+   Presets: tactical, cyberpunk, synthwave, arcade, cozy, pastel, horror, fantasy, space,
+   hacker, nature, ocean, frost, inferno, esports, candy, luxury, minimal. Colors can be
+   words or hex (`#ff3366`). Modifiers: `light`, `dark`, `neon`, `muted`, `rounded`, `sharp`.
+   Example: "I want something spooky, purple and green" → `"horror purple green"`.
+2. Preview without writing: `npm run theme -- "horror purple green" --dry-run --json`.
+   Check `summary`, `fonts` and `colors`. If it misses the vibe, adjust the words and retry.
+3. Apply: `npm run theme -- "horror purple green" --json`. This rewrites only the
+   `theme:` line in `src/config/site.config.ts`.
+4. Optionally show the user `/studio?theme=<text>` on the running site.
+
+### 2. Make sure the overlays are reachable
+
+OBS loads overlays as web pages, so the site must be running:
+
+- Local: `npm run dev` (http://localhost:8080) must keep running while they stream.
+- Deployed: use their site URL (`siteUrl` in site.config.ts is the default if set).
+  A deployed site only shows the new theme after redeploying; until then pass
+  `--theme "<text>"` to `npm run obs` so the theme rides in the overlay URLs.
+
+### 3. Connect to OBS
+
+OBS 28+ has a built-in WebSocket server. Ask the user to:
+
+1. Open OBS → **Tools → WebSocket Server Settings** → tick **Enable WebSocket server**.
+2. Click **Show Connect Info** and copy the password into `.env.local`:
+   `OBS_WEBSOCKET_PASSWORD=...` (and `OBS_WEBSOCKET_URL=ws://IP:4455` if OBS runs on
+   another machine).
+
+Never ask them to paste the password into chat, never print it, and never pass it on the
+command line. `.env.local` is git-ignored.
+
+### 4. Apply to OBS
+
+1. `npm run obs -- --list --json`: see scenes, sources and whether they're live.
+   If they already have a gameplay scene (often named "Scene" or "Game"), ask whether to
+   add the chat box and webcam frame to it (`--gameplay-scene "Scene"`) or create a
+   separate "Gameplay" scene (default).
+2. `npm run obs -- --dry-run [flags]`: show the user what will change.
+3. `npm run obs -- [flags] --json` to apply. Useful flags:
+   - `--url https://theirsite.com` (default: siteUrl, else localhost:8080)
+   - `--theme "<text>"`, `--minutes 5` (Starting Soon countdown)
+   - `--gameplay-scene "<name>"`
+   - `--video 1080p60|1080p30|720p60|720p30` only if they asked to change resolution/fps
+4. Verify: `npm run obs -- --screenshots [same flags]` writes PNGs to
+   `obs-screenshots/`. Look at them and fix anything off (e.g. wrong URL, site not running).
+
+Running it again is safe: it creates what's missing and refreshes existing
+"Starter Kit · …" browser sources with the new URLs.
+
+### Rules
+
+- Never read, set or ask for the Twitch stream key, and never change OBS stream/service
+  settings. The CLI has no way to, and you must not add one.
+- If `--list` says OBS is live, don't apply changes without the user's explicit OK;
+  video settings are skipped automatically while live or recording.
+- Never delete or move the user's own sources or scenes. The tool only manages sources
+  whose names start with "Starter Kit ·".
+- Don't commit `.env.local` or `obs-screenshots/`.
+- If connecting fails, relay the CLI's error (it says what to enable in OBS).
+
+## Working on the code
 
 - All personal content (names, channel, schedule, links, project) comes from
   `src/config/site.config.ts`. Don't hardcode channel names, games or URLs in
@@ -17,7 +95,6 @@
   `font-display`...) instead of hardcoded colors or fonts so every theme works.
 - OBS overlays live in `src/routes/overlay/`; they must stay transparent where the
   stream shows through, and accept `?theme=` for previews in `/studio`.
-- To theme the site or set up OBS for a user, follow `.claude/skills/stream-setup/SKILL.md`
-  (`npm run theme`, `npm run obs`). OBS code lives in `scripts/lib/`, with a fake-OBS test
-  in `src/test/obs-setup.test.ts`. It must never read or set the stream key or stream
+- OBS setup code lives in `scripts/lib/`, with a fake-OBS test in
+  `src/test/obs-setup.test.ts`. It must never read or set the stream key or stream
   service settings, or remove the user's own scenes and sources.
