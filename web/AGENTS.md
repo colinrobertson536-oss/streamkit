@@ -1,4 +1,7 @@
-# Notes for coding agents
+# Notes for coding agents (website)
+
+For theming a stream or setting up OBS for a user, follow the root
+[AGENTS.md](../AGENTS.md).
 
 - All personal content (names, channel, schedule, links, project) comes from
   `src/config/site.config.ts`. Don't hardcode channel names, games or URLs in
@@ -17,3 +20,6 @@
   `font-display`...) instead of hardcoded colors or fonts so every theme works.
 - OBS overlays live in `src/routes/overlay/`; they must stay transparent where the
   stream shows through, and accept `?theme=` for previews in `/studio`.
+- OBS setup code lives in `scripts/lib/`, with a fake-OBS test in
+  `src/test/obs-setup.test.ts`. It must never read or set the stream key or stream
+  service settings, or remove the user's own scenes and sources.

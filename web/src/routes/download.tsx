@@ -56,6 +56,10 @@ const files = [
     path: "web/",
     description: "Twitch channel site, Theme Studio, and themed OBS browser sources.",
   },
+  {
+    path: "AGENTS.md",
+    description: "Lets an AI coding agent pick your theme and build your OBS scenes for you.",
+  },
 ];
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";

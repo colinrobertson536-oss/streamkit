@@ -9,7 +9,7 @@ import path from 'node:path';
  * Nothing is written into OBS's own folder; copy the files over yourself.
  */
 export function writeObsFiles(plan, config, outDir) {
-  const port = config.overlays?.port ?? 4455;
+  const port = config.overlays?.port ?? 4466;
   const profileDir = path.join(outDir, 'profiles', 'StreamKit');
   const sceneDir = path.join(outDir, 'scenes');
   fs.mkdirSync(profileDir, { recursive: true });
